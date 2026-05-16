@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenangan go go power rangerss 🤜🏻🤛🏻 | Abadi</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* --- MODEREN NAVBAR STYLES --- */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 800px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 242, 255, 0.3);
+            border-radius: 50px;
+            padding: 10px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10000;
+            transition: all 0.4s ease;
+        }
+
+        .nav-logo {
+            color: #00f2ff;
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-decoration: none;
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #00f2ff;
+        }
+
+        /* Hover effect underline */
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #00f2ff;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Penyesuaian Body agar tidak tertutup navbar */
+        body {
+            padding-top: 0; 
+        }
+
+        /* Gaya Kolom Pencarian */
+        .search-container {
+            text-align: center;
+            margin: 40px auto;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+        .search-input {
+            width: 100%;
+            padding: 15px 25px;
+            font-size: 1rem;
+            border: 2px solid #00f2ff;
+            border-radius: 50px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            outline: none;
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .search-input:focus {
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.6);
+            border-color: #fff;
+        }
+        
+        .card.hidden {
+            display: none;
+        }
+
+        /* Tombol Toggle Tema */
+        .theme-toggle-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(0, 242, 255, 0.2);
+            border: 1px solid #00f2ff;
+            color: #fff;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+        .theme-toggle-btn:hover {
+            background: #00f2ff;
+            color: #000;
+        }
+
+        /* Mode Terang */
+        body.light-mode {
+            background-color: #f0f2f5 !important;
+            color: #1a1a1a !important;
+        }
+        body.light-mode .navbar {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(0, 123, 255, 0.3);
+        }
+        body.light-mode .nav-links a { color: #333; }
+        body.light-mode .nav-logo { color: #007bff; }
+        
+        body.light-mode .card, body.light-mode .video-card {
+            background: #ffffff !important;
+            color: #1a1a1a !important;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important;
+        }
+        body.light-mode .search-input {
+            background: #fff !important;
+            color: #000 !important;
+        }
+
+        /* Spotify Player Style */
+        .player-card {
+            background: #181818;
+            border-radius: 12px;
+            padding: 20px;
+            width: 100%;
+            max-width: 350px;
+            margin: 20px auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid #282828;
+        }
+        .album-art {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(45deg, #1db954, #191414);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+            margin-bottom: 20px;
+        }
+        #music-player {
+            width: 100%;
+            height: 40px;
+            filter: invert(100%) hue-rotate(100deg) brightness(1.5);
+            border-radius: 50px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        .video-card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            border: 1px solid #333;
+        }
+        .video-card:hover {
+            transform: scale(1.02);
+            border-color: #00f2ff;
+        }
+        .video-card video {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            display: block;
+            background: #000;
+        }
+        .video-info {
+            padding: 15px;
+            color: #fff;
+        }
+        .video-info h3 {
+            font-size: 1.1rem;
+            color: #00f2ff;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="nav-logo">GOGO RANGERS</a>
+        <ul class="nav-links">
+            <li><a href="#main-content">Home</a></li>
+            <li><a href="#video-section">Video</a></li>
+            <li><a href="#galeri-section">Anggota</a></li>
+        </ul>
+        <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+    </nav>
+    <div id="main-content">
+        <header class="hero">
+            <div class="overlay"></div>
+            <div class="hero-content">
+                <h1>Selamat Datang</h1>
+                <p class="subtitle">KISAH YANG ABADI go go power rangerss</p>
+                
+                <div class="player-card">
+                    <div style="color: #1db954; font-size: 12px; font-weight: bold; margin-bottom: 10px;">GOGO PLAYING</div>
+                    <div class="album-art">🎵</div>
+                    <div style="text-align: left; width: 100%; margin-bottom: 15px;">
+                        <h2 id="title" style="color: #fff; font-size: 1.2rem;">Ruang Baru</h2>
+                        <p id="artist" style="color: #b3b3b3; font-size: 0.9rem;">Barsena Bestandhi</p>
+                    </div>
+                    <audio controls id="music-player">
+                        <source src="Ruang Baru (From _My Annoying Brother_) Official Lyric Video (320).mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <section class="slider-section">
+                <div class="slider-container">
+                    <div class="slides">
+                        <div class="slide active"><img src="vio1.jpg" alt="1"></div>
+                        <div class="slide"><img src="pin.jpg" alt="2"></div>
+                        <div class="slide"><img src="kipet.jpg" alt="3"></div>
+                        <div class="slide"><img src="irna.jpg" alt="4"></div>
+                        <div class="slide"><img src="rizal.jpg" alt="5"></div>
+                        <div class="slide"><img src="nazwa.jpg" alt="6"></div>
+                        <div class="slide"><img src="nyanyu.jpg" alt="7"></div>
+                        <div class="slide"><img src="cp.jpg" alt="8"></div>
+                        <div class="slide"><img src="ebet.jpg" alt="9"></div>
+                    </div>
+                    <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+                    <button class="next" onclick="changeSlide(1)">&#10095;</button>
+                </div>
+            </section>
+
+            <h2 class="section-title" id="video-section">Video Kenangan 🎥</h2>
+            <div class="video-grid">
+                <div class="video-card">
+                    <video controls>
+                        <source src="vidio1.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-info">
+                        <h3>Momen Seru 01</h3>
+                        <p>Ternyata kita beneran sampai di titik ini.</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <video controls>
+                        <source src="vidio2.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-info">
+                        <h3>Momen Seru 02</h3>
+                        <p>Cerita di balik tawa dan canda kita semua.</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <video controls>
+                        <source src="vidio3.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-info">
+                        <h3>Momen Seru 03</h3>
+                        <p>Plot twist terbaik di sekolah: ketemu kalian.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title" id="galeri-section">Galeri Anggota gogo</h2>
+
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="Cari nama teman kamu..." onkeyup="filterGallery()">
+            </div>
+            
+            <div class="photo-grid" id="photoGrid">
+                <div class="card">
+                    <img src="vio2.jpg" alt="Vioni">
+                    <div class="card-info">
+                        <h3>Vioni</h3>
+                        <p>pio imut lucu cantik mempesona membahana...</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="rizal.jpg" alt="Rizal">
+                    <div class="card-info">
+                        <h3>Rizal</h3>
+                        <p>"kita emang ga sepenting itu di hidup orang lain, jadi chill aja"</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="pin.jpg" alt="kepin">
+                    <div class="card-info">
+                        <h3>kepin</h3>
+                        <p>Terima kasih atas kerja samanya. Semoga sukses selalu.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="kipet.jpg" alt="rifqi">
+                    <div class="card-info">
+                        <h3>rifqi</h3>
+                        <p>hiduplah di level mu sendiri, tidak perlu mengejar semua orang.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="nyanyu.jpg" alt="banyu">
+                    <div class="card-info">
+                        <h3>banyu</h3>
+                        <p>Atap sekolah jadi saksi, kalau yang dulu paling ribut...</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="irna.jpg" alt="irna">
+                    <div class="card-info">
+                        <h3>Irna</h3>
+                        <p>Irna dewi manusia setengah bidadari izin pulang ke khayangan.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="ebet.jpg" alt="ebet">
+                    <div class="card-info">
+                        <h3>almarhum ega dimas karebet🥀</h3>
+                        <p>Turut berdukacita yang sedalam-dalamnya atas kepergian ega dimas karebet Doa terbaik kami menyertai keluarga yang ditinggalkan</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="cp.jpg" alt="fahryy">
+                    <div class="card-info">
+                        <h3>fahryy</h3>
+                        <p>Jangan menangis karena berakhir, tersenyumlah karena terjadi.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="nazwa.jpg" alt="nazwa">
+                    <div class="card-info">
+                        <h3>nazwa</h3>
+                        <p>see u on top teman temann, sukses terusss🕺🕺🕺.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeBtn');
+            body.classList.toggle('light-mode');
+            btn.innerText = body.classList.contains('light-mode') ? '☀️' : '🌙';
+        }
+
+        function filterGallery() {
+            const filter = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.photo-grid .card');
+            cards.forEach(card => {
+                const name = card.querySelector('h3').innerText.toLowerCase();
+                card.classList.toggle('hidden', !name.includes(filter));
+            });
+        }
+
+        let slideIndex = 0;
+        function showSlides(n) {
+            const slides = document.querySelectorAll('.slide');
+            if (slides.length === 0) return;
+            if (n >= slides.length) slideIndex = 0;
+            if (n < 0) slideIndex = slides.length - 1;
+            slides.forEach(s => s.classList.remove('active'));
+            slides[slideIndex].classList.add('active');
+        }
+        function changeSlide(n) { showSlides(slideIndex += n); }
+        setInterval(() => changeSlide(1), 4000);
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.card, .video-card').forEach((el) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
